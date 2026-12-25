@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seal &amp; Send — Secret Wish &amp; Love Note Link Generator</title>
+  <meta name="description" content="Create an animated wax-sealed secret wish or love note link and share it on WhatsApp, Messenger, or Instagram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- [1/10] ADSTERRA: Popunder_1 -->
+  <!-- Paste your Popunder script here after Adsterra approval -->
+
+  <style>
+    :root {
+      --bg: #F9F4EE;
+      --surface: #FFFFFF;
+      --surface-soft: #F3E9DE;
+      --ink: #24191B;
+      --ink-muted: #69575A;
+      --accent: #8B1E36;
+      --accent-hover: #6D1528;
+      --accent-soft: rgba(139, 30, 54, 0.10);
+      --gold: #C2914C;
+      --border: rgba(36, 25, 27, 0.10);
+      --shadow-sm: 0 4px 16px rgba(36, 25, 27, 0.06);
+      --shadow-lg: 0 20px 50px rgba(36, 25, 27, 0.14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(249, 244, 238, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+    }
+    .seal-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #B3314D, #711227);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(113, 18, 39, 0.35);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #FFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-gold { background: linear-gradient(135deg, #C2914C, #96662B); color: #FFF; }
+    .btn-whatsapp { background: #1B8A4B; color: #FFF; }
+    .btn-whatsapp:hover { background: #15733D; }
+
+    /* Ad Containers (No visible placeholders) */
+    .ad-zone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px auto;
+      max-width: 100%;
+    }
+        .ad-zone:has(.ad-slot:empty),
+    .ad-rail:has(.ad-slot:empty),
+    .mobile-sticky-ad:has(.ad-slot:empty) {
+      display: none !important;
+    }
+    body.has-mobile-sticky:has(#ad-slot-320x50-1:empty) {
+      padding-bottom: 0 !important;
+    }
+    .ad-slot {
+      display: block;
+      text-align: center;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    .ad-slot iframe {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    .ad-728x90 { width: 728px; min-height: 90px; max-width: 100%; }
+    .ad-468x60 { width: 468px; min-height: 60px; max-width: 100%; }
+    .ad-320x50 { width: 320px; min-height: 50px; max-width: 100%; }
+    .ad-300x250 { width: 300px; min-height: 250px; max-width: 100%; }
+    .ad-160x600 { width: 160px; min-height: 600px; }
+    .ad-160x300 { width: 160px; min-height: 300px; }
+    .ad-native-wrap { width: 100%; }
+
+    .ad-desktop-leaderboard { display: flex; }
+    .ad-classic-banner { display: flex; }
+    @media (max-width: 767px) { .ad-desktop-leaderboard { display: none; } }
+    @media (max-width: 519px) { .ad-classic-banner { display: none; } }
+
+    .mobile-sticky-ad {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 6px 10px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+    }
+    @media (max-width: 767px) {
+      .mobile-sticky-ad.active { display: flex; }
+      body.has-mobile-sticky { padding-bottom: 68px; }
+    }
+    .sticky-close {
+      position: absolute;
+      right: 8px;
+      top: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    /* 3-Column Shell */
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px 64px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .page-shell > main {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      max-width: 940px;
+    }
+    .ad-rail {
+      flex: 0 0 168px;
+      width: 168px;
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    @media (max-width: 1199px) {
+      .page-shell { max-width: 960px; }
+      .ad-rail { display: none; }
+    }
+
+    /* Reveal Envelope Card */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .hero-sub {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    /* Animated Envelope */
+    .envelope-wrap {
+      margin: 22px auto;
+      max-width: 440px;
+      cursor: pointer;
+    }
+    .envelope {
+      position: relative;
+      background: linear-gradient(145deg, #FFFDF9, #F5E8DC);
+      border: 1px solid rgba(139, 30, 54, 0.22);
+      border-radius: 18px;
+      padding: 36px 24px;
+      box-shadow: 0 14px 36px rgba(139, 30, 54, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .envelope:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(139, 30, 54, 0.18);
+    }
+    .wax-seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #C83E5B, #6E1025);
+      color: #FFF7F2;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(110, 16, 37, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+      transition: transform 0.35s ease;
+    }
+    .envelope.opened .wax-seal {
+      transform: scale(0.82) rotate(-12deg);
+    }
+    .letter-paper {
+      display: none;
+      margin-top: 18px;
+      padding: 26px 22px;
+      border-radius: 14px;
+      background: #FFFDFB;
+      border: 1px solid rgba(194, 145, 76, 0.35);
+      text-align: left;
+      animation: unfold 0.45s ease forwards;
+    }
+    .envelope.opened .letter-paper { display: block; }
+    .envelope.opened .tap-prompt { display: none; }
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .letter-to {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .letter-body {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.38;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .letter-from {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0;
+      text-align: right;
+    }
+
+    /* Builder Panel */
+    .builder-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 34px);
+      margin: 0 0 6px;
+    }
+    .section-sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .input, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--accent); }
+
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+    }
+
+    .share-output {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid rgba(139, 30, 54, 0.2);
+    }
+    .share-output.visible { display: block; }
+    .link-box {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 14px;
+      flex-wrap: wrap;
+    }
+    .link-box input {
+      flex: 1 1 220px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Smartlink Strip */
+    .promo-strip {
+      margin: 28px 0;
+      padding: 24px 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #521324, #8B1E36);
+      color: #FFF7F2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .promo-strip h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      margin: 0 0 4px;
+    }
+    .promo-strip p { margin: 0; font-size: 14px; opacity: 0.88; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: var(--ink);
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="has-mobile-sticky">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="seal-dot">&#9829;</span>
+        <span>Seal &amp; Send</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#create-wish" class="btn btn-outline">Create Yours</a>
+        <a href="#create-wish" class="btn btn-gold">Surprise Gifts &#8599;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- [2/10] ADSTERRA: 728x90_1 -->
+  <div class="ad-zone ad-desktop-leaderboard">
+    <div class="ad-slot ad-728x90" id="ad-slot-728x90-1"><!-- [2/10] ADSTERRA: 728x90_1 --></div>
+  </div>
+
+  <div class="page-shell" id="top">
+
+    <!-- [3/10] ADSTERRA: 160x600_1 -->
+    <aside class="ad-rail" aria-label="Left Advertisement">
+      <div class="ad-slot ad-160x600" id="ad-slot-160x600-1"><!-- [3/10] ADSTERRA: 160x600_1 --></div>
+    </aside>
+
+    <main>
+      <!-- Interactive Envelope Reveal -->
+      <section class="stage-card">
+        <span class="eyebrow" id="revealBadge">Secret Love Note</span>
+        <h1 class="hero-title" id="revealHeadline">Someone sent you a sealed message</h1>
+        <p class="hero-sub" id="revealSub">Tap the wax seal below to open your personal wish, then create one of your own to send back.</p>
+
+        <div class="envelope-wrap" id="envelopeTrigger" role="button" tabindex="0" aria-label="Open sealed envelope">
+          <div class="envelope" id="envelopeBox">
+            <div class="wax-seal" id="waxSealIcon">&#9829;</div>
+            <div class="tap-prompt">
+              <strong style="font-family:var(--serif); font-size:24px; display:block;">Tap to Break the Seal</strong>
+              <span style="font-size:13px; color:var(--ink-muted);" id="envelopePreviewTo">Prepared especially for you</span>
+            </div>
+            <div class="letter-paper">
+              <p class="letter-to" id="letterToLine">Dear Someone Special,</p>
+              <p class="letter-body" id="letterBodyLine">“No matter how busy life gets, you are my favorite thought of the day. Never forget how deeply you are appreciated.”</p>
+              <p class="letter-from" id="letterFromLine">— With all my heart</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px;">
+          <button type="button" class="btn btn-primary" id="openSealBtn">Open / Close Seal</button>
+          <a href="#create-wish" class="btn btn-outline">Send One Back</a>
+          <a href="#create-wish" class="btn btn-gold">Unlock Secret Bonus &#8599;</a>
+        </div>
+      </section>
+
+      <!-- [4/10] ADSTERRA: 300x250_1 -->
+      <div class="ad-zone">
+        <div class="ad-slot ad-300x250" id="ad-slot-300x250-1"><!-- [4/10] ADSTERRA: 300x250_1 --></div>
+      </div>
+
+      <!-- Create Your Own Shareable Link -->
+      <section class="builder-card" id="create-wish">
+        <h2 class="section-title">Create Your Sealed Wish Link</h2>
+        <p class="section-sub">Pick an occasion, write a personal note, and generate an instant link to share on WhatsApp or Messenger.</p>
+
+        <div class="theme-pills" id="occasionPills"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="toInput">Recipient's Name</label>
+            <input id="toInput" class="input" type="text" placeholder="e.g., Maya" maxlength="40" />
+          </div>
+          <div class="field">
+            <label for="fromInput">Your Name (or Secret Admirer)</label>
+            <input id="fromInput" class="input" type="text" placeholder="e.g., Alex" maxlength="40" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="msgInput">Your Secret Message</label>
+          <textarea id="msgInput" class="textarea" rows="3" maxlength="320" placeholder="Write something heartfelt..."></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" id="generateLinkBtn">Generate Shareable Link</button>
+          <button type="button" class="btn btn-outline" id="fillSampleBtn">Use Sample Message</button>
+        </div>
+
+        <div class="share-output" id="shareOutput">
+          <strong style="font-size:14px;">Your personal sealed link is ready:</strong>
+          <div class="link-box">
+            <input type="text" id="generatedUrlInput" readonly aria-label="Generated shareable link" />
+            <button type="button" class="btn btn-primary" id="copyLinkBtn">Copy Link</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://wa.me/" id="whatsappShareBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Share on WhatsApp</a>
+            <button type="button" class="btn btn-outline" id="previewMyWishBtn">Preview Envelope Above</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- [5/10] ADSTERRA: 468x60_1 -->
+      <div class="ad-zone ad-classic-banner">
+        <div class="ad-slot ad-468x60" id="ad-slot-468x60-1"><!-- [5/10] ADSTERRA: 468x60_1 --></div>
+      </div>
+
+      <!-- [6/10] ADSTERRA: NativeBanner_1 -->
+      <div class="ad-zone">
+        <div class="ad-slot ad-native-wrap" id="ad-slot-native-1"><!-- [6/10] ADSTERRA: NativeBanner_1 --></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- [7/10] ADSTERRA: 160x300_1 -->
+    <aside class="ad-rail" aria-label="Right Advertisement">
+      <div class="ad-slot ad-160x300" id="ad-slot-160x300-1"><!-- [7/10] ADSTERRA: 160x300_1 --></div>
+    </aside>
+
+  </div>
+
+  <footer class="site-footer">
+    <strong>Seal &amp; Send</strong> &middot; Shareable Secret Wishes &amp; Love Notes &middot;
+    <a href="#create-wish" style="text-decoration:underline;">Trending Surprises</a>
+  </footer>
+
+  <!-- [8/10] ADSTERRA: 320x50_1 -->
+  <div class="mobile-sticky-ad active" id="mobileStickyAd">
+    <div class="ad-slot ad-320x50" id="ad-slot-320x50-1"><!-- [8/10] ADSTERRA: 320x50_1 --></div>
+    <button type="button" class="sticky-close" id="closeStickyBtn" aria-label="Close ad bar">&times;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- [9/10] ADSTERRA: SocialBar_1 -->
+  <!-- Paste your Social Bar script here after Adsterra approval -->
+
+  <script>
+    const OCCASIONS = [
+      { id: "love", label: "Crush / Love", icon: "♥", sample: "You make every ordinary day feel unforgettable. Just wanted you to know you are always on my mind." },
+      { id: "birthday", label: "Birthday", icon: "★", sample: "Wishing you a year filled with loud laughter, quiet peace, and every dream you have been waiting for. Happy Birthday!" },
+      { id: "anniversary", label: "Anniversary", icon: "✦", sample: "Another year of choosing each other every single day. Thank you for being my safest place and greatest adventure." },
+      { id: "eid", label: "Eid / Festival", icon: "☾", sample: "May this celebration bring warmth, blessings, and endless joy to you and everyone you hold close." },
+      { id: "sorry", label: "Apology", icon: "✿", sample: "I am truly sorry for hurting you. You mean far more to me than my pride ever could—let me make it right." }
+    ];
+
+    let activeOccasion = "love";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Link copied — ready to paste!")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Link copied — ready to paste!");
+      } catch (e) {
+        showToast("Copy the link manually");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyWishToEnvelope(to, from, msg, themeId) {
+      const occ = OCCASIONS.find((o) => o.id === themeId) || OCCASIONS[0];
+      const safeTo = (to || "").trim() || "Someone Special";
+      const safeFrom = (from || "").trim() || "Secret Admirer";
+      const safeMsg = (msg || "").trim() || occ.sample;
+
+      document.getElementById("revealBadge").textContent = occ.label + " Note";
+      document.getElementById("revealHeadline").textContent = `A sealed ${occ.label.toLowerCase()} note for ${safeTo}`;
+      document.getElementById("envelopePreviewTo").textContent = `Addressed to ${safeTo}`;
+      document.getElementById("waxSealIcon").textContent = occ.icon;
+      document.getElementById("letterToLine").textContent = `Dear ${safeTo},`;
+      document.getElementById("letterBodyLine").textContent = `“${safeMsg}”`;
+      document.getElementById("letterFromLine").textContent = `— ${safeFrom}`;
+    }
+
+    function renderOccasions() {
+      const wrap = document.getElementById("occasionPills");
+      wrap.innerHTML = "";
+      OCCASIONS.forEach((occ) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeOccasion === occ.id ? " active" : "");
+        btn.textContent = `${occ.icon} ${occ.label}`;
+        btn.addEventListener("click", () => {
+          activeOccasion = occ.id;
+          renderOccasions();
+          if (!document.getElementById("msgInput").value.trim()) {
+            document.getElementById("msgInput").value = occ.sample;
+          }
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function buildShareUrl() {
+      const to = document.getElementById("toInput").value.trim() || "Someone Special";
+      const from = document.getElementById("fromInput").value.trim() || "Secret Admirer";
+      const occ = OCCASIONS.find((o) => o.id === activeOccasion) || OCCASIONS[0];
+      const msg = document.getElementById("msgInput").value.trim() || occ.sample;
+
+      const params = new URLSearchParams();
+      params.set("to", to);
+      params.set("from", from);
+      params.set("theme", activeOccasion);
+      params.set("msg", msg);
+
+      const base = window.location.origin && window.location.origin !== "null"
+        ? window.location.origin + window.location.pathname
+        : "https://yoursite.com/index.html";
+      return `${base}?${params.toString()}`;
+    }
+
+    function toggleEnvelope() {
+      document.getElementById("envelopeBox").classList.toggle("opened");
+    }
+
+    function init() {
+      renderOccasions();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("to") || params.has("msg")) {
+        applyWishToEnvelope(params.get("to"), params.get("from"), params.get("msg"), params.get("theme"));
+      } else {
+        applyWishToEnvelope("Someone Special", "With all my heart", OCCASIONS[0].sample, "love");
+      }
+
+      document.getElementById("envelopeTrigger").addEventListener("click", toggleEnvelope);
+      document.getElementById("envelopeTrigger").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleEnvelope();
+        }
+      });
+      document.getElementById("openSealBtn").addEventListener("click", toggleEnvelope);
+
+      document.getElementById("fillSampleBtn").addEventListener("click", () => {
+        const occ = OCCASIONS.find((o) => o.id === activeOccasion) || OCCASIONS[0];
+        document.getElementById("msgInput").value = occ.sample;
+        showToast("Sample message filled");
+      });
+
+      document.getElementById("generateLinkBtn").addEventListener("click", () => {
+        const url = buildShareUrl();
+        document.getElementById("generatedUrlInput").value = url;
+        const to = document.getElementById("toInput").value.trim() || "you";
+        const waText = encodeURIComponent(`I left a sealed secret message for ${to} — tap to open it: ${url}`);
+        document.getElementById("whatsappShareBtn").setAttribute("href", `https://wa.me/?text=${waText}`);
+        document.getElementById("shareOutput").classList.add("visible");
+        showToast("Sealed link created!");
+      });
+
+      document.getElementById("copyLinkBtn").addEventListener("click", () => {
+        copyText(document.getElementById("generatedUrlInput").value);
+      });
+
+      document.getElementById("previewMyWishBtn").addEventListener("click", () => {
+        applyWishToEnvelope(
+          document.getElementById("toInput").value,
+          document.getElementById("fromInput").value,
+          document.getElementById("msgInput").value,
+          activeOccasion
+        );
+        document.getElementById("envelopeBox").classList.remove("opened");
+        document.getElementById("top").scrollIntoView({ behavior: "smooth" });
+        showToast("Envelope updated — tap the seal to test!");
+      });
+
+      document.getElementById("closeStickyBtn").addEventListener("click", () => {
+        document.getElementById("mobileStickyAd").classList.remove("active");
+        document.body.classList.remove("has-mobile-sticky");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
